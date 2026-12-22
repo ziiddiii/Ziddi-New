@@ -27,6 +27,7 @@ DECLARE t text;
 BEGIN
   FOREACH t IN ARRAY ARRAY['deposits','withdrawals','holdings','investments','lock_deposits','autoinvests','messages','support_messages','kyc_verifications','listings','disputes']
   LOOP
+    CONTINUE WHEN to_regclass(format('public.%s', t)) IS NULL;
     EXECUTE format('DROP TRIGGER IF EXISTS guard_suspended_%1$s ON public.%1$s', t);
     EXECUTE format('CREATE TRIGGER guard_suspended_%1$s BEFORE INSERT OR UPDATE ON public.%1$s FOR EACH ROW EXECUTE FUNCTION public.guard_not_suspended()', t);
   END LOOP;

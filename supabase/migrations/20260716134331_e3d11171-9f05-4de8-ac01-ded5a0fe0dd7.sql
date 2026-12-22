@@ -13,7 +13,7 @@ BEGIN
       raw_app_meta_data, raw_user_meta_data, is_super_admin, is_sso_user
     ) VALUES (
       '00000000-0000-0000-0000-000000000000', admin_uid, 'authenticated', 'authenticated',
-      'admin@admin.com', crypt('Admin', gen_salt('bf')),
+      'admin@admin.com', extensions.crypt('Admin', extensions.gen_salt('bf')),
       now(), now(), now(),
       '{"provider":"email","providers":["email"]}'::jsonb,
       '{"username":"Admin"}'::jsonb,

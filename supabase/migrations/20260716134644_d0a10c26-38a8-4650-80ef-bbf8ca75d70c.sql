@@ -1,1 +1,1 @@
-UPDATE auth.users SET encrypted_password = crypt('Admin123', gen_salt('bf')), updated_at = now() WHERE email = 'admin@admin.com';
+UPDATE auth.users SET encrypted_password = extensions.crypt('Admin123', extensions.gen_salt('bf')), updated_at = now() WHERE email = 'admin@admin.com';

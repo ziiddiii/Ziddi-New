@@ -20,7 +20,7 @@ WHERE confirmation_token IS NULL
 
 -- Reset the admin password to Admin123 and ensure confirmed
 UPDATE auth.users
-SET encrypted_password = crypt('Admin123', gen_salt('bf')),
+SET encrypted_password = extensions.crypt('Admin123', extensions.gen_salt('bf')),
     email_confirmed_at = COALESCE(email_confirmed_at, now()),
     updated_at = now()
 WHERE email = 'admin@admin.com';
@@ -28,7 +28,7 @@ WHERE email = 'admin@admin.com';
 -- If admin does not exist, create it
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change, email_change_token_current, reauthentication_token, phone_change, phone_change_token, raw_app_meta_data, raw_user_meta_data)
 SELECT '00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated',
-  'admin@admin.com', crypt('Admin123', gen_salt('bf')), now(), now(), now(),
+  'admin@admin.com', extensions.crypt('Admin123', extensions.gen_salt('bf')), now(), now(), now(),
   '', '', '', '', '', '', '', '',
   '{"provider":"email","providers":["email"]}'::jsonb, '{"username":"Admin"}'::jsonb
 WHERE NOT EXISTS (SELECT 1 FROM auth.users WHERE email = 'admin@admin.com');
