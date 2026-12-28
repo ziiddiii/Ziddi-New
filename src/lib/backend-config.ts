@@ -6,7 +6,7 @@ export type BackendConfig = {
   supabaseUrl: string;
   supabaseKey: string;
   projectId: string;
-  /** Base URL of the FastAPI backend (M-Pesa, crypto, email). Empty = not deployed for this setup yet. */
+  /** Base URL of the API (M-Pesa, crypto, email). Empty = same domain (Vercel function). */
   apiBase: string;
 };
 
@@ -21,7 +21,7 @@ const INDEPENDENT: BackendConfig = {
   supabaseUrl: "https://useckolliamzrfyctjks.supabase.co",
   supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVzZWNrb2xsaWFtenJmeWN0amtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NjEzOTEsImV4cCI6MjExMzUzNzM5MX0.Du2kFor22QESXhi2lOPA53a3qVsC4cZ99j6hjHVjDjY",
   projectId: "useckolliamzrfyctjks",
-  apiBase: "",
+  apiBase: "", // same domain: the API runs as a Vercel function at /api
 };
 
 // Domains that use the Emergent database. Every other domain uses the independent Supabase project.

@@ -7,7 +7,6 @@ export async function callApi<T>(path: string, body?: unknown, method = "POST"):
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   const BASE = getBackendConfig().apiBase;
-  if (!BASE) throw new Error("Payments and email are not enabled on this domain yet");
   const res = await fetch(`${BASE}/api/fn/${path}`, {
     method,
     headers: {
