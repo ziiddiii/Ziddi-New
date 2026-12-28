@@ -1,3 +1,4 @@
+import { getBackendConfig } from "@/lib/backend-config";
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -22,8 +23,8 @@ type CheckResult = {
   bytes?: number;
 };
 
-const SUPABASE_URL = import.meta.env["VITE_SUPABASE_URL"] as string | undefined;
-const SUPABASE_KEY = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] as string | undefined;
+const SUPABASE_URL = getBackendConfig().supabaseUrl as string | undefined;
+const SUPABASE_KEY = getBackendConfig().supabaseKey as string | undefined;
 
 const SLOW_MS = 2500;
 const TIMEOUT_MS = 12000;
