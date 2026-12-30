@@ -25,7 +25,7 @@ const INDEPENDENT: BackendConfig = {
 };
 
 // Domains that use the Emergent database. Every other domain uses the independent Supabase project.
-const EMERGENT_HOSTS = ["ziiditraders.market", "ziiditraders.online"];
+const EMERGENT_HOSTS = ["ziiditraders.online"];
 
 export function getBackendConfig(): BackendConfig {
   if (typeof window === "undefined") return INDEPENDENT;
