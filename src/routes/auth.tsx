@@ -168,12 +168,12 @@ function AuthPage() {
             uid,
             "auth",
             "Welcome to Safaricom Ziidi Trader",
-            `Your account (${suEmail.trim()}) has been created successfully. Complete verification to start trading.`,
+            `Your account (${suEmail.trim()}) has been created successfully.`,
           );
         }
       } catch {}
       router.invalidate();
-      navigate({ to: "/verify" });
+      navigate({ to: "/redirecting" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Sign up failed");
     } finally {

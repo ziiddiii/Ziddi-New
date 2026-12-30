@@ -119,7 +119,6 @@ function RootComponent() {
     pathname.startsWith("/auth") ||
     pathname === "/forgot-password" ||
     pathname === "/reset-password" ||
-    pathname === "/verify" ||
     pathname === "/redirecting";
   const isAdminPage =
     pathname === "/admin-login" ||
@@ -132,7 +131,6 @@ function RootComponent() {
     pathname === "/diagnostics" ||
     pathname === "/forgot-password" ||
     pathname === "/reset-password" ||
-    pathname === "/verify" ||
     pathname === "/redirecting" ||
     pathname === "/admin-login" ||
     pathname === "/admin" ||

@@ -33,7 +33,6 @@ import { Route as RedirectingRouteImport } from './routes/redirecting'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as TransferRouteImport } from './routes/transfer'
-import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as WithdrawRouteImport } from './routes/withdraw'
 import { Route as InvestmentsIndexRouteImport } from './routes/investments.index'
 import { Route as InvestmentsIdRouteImport } from './routes/investments.$id'
@@ -159,11 +158,6 @@ const TransferRoute = TransferRouteImport.update({
   path: '/transfer',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VerifyRoute = VerifyRouteImport.update({
-  id: '/verify',
-  path: '/verify',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WithdrawRoute = WithdrawRouteImport.update({
   id: '/withdraw',
   path: '/withdraw',
@@ -210,7 +204,6 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/stories': typeof StoriesRoute
   '/transfer': typeof TransferRoute
-  '/verify': typeof VerifyRoute
   '/withdraw': typeof WithdrawRoute
   '/investments/$id': typeof InvestmentsIdRoute
   '/listing/$id': typeof ListingIdRoute
@@ -240,7 +233,6 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/stories': typeof StoriesRoute
   '/transfer': typeof TransferRoute
-  '/verify': typeof VerifyRoute
   '/withdraw': typeof WithdrawRoute
   '/investments/$id': typeof InvestmentsIdRoute
   '/listing/$id': typeof ListingIdRoute
@@ -272,7 +264,6 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/stories': typeof StoriesRoute
   '/transfer': typeof TransferRoute
-  '/verify': typeof VerifyRoute
   '/withdraw': typeof WithdrawRoute
   '/investments/$id': typeof InvestmentsIdRoute
   '/listing/$id': typeof ListingIdRoute
@@ -305,7 +296,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/stories'
     | '/transfer'
-    | '/verify'
     | '/withdraw'
     | '/investments/$id'
     | '/listing/$id'
@@ -335,7 +325,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/stories'
     | '/transfer'
-    | '/verify'
     | '/withdraw'
     | '/investments/$id'
     | '/listing/$id'
@@ -366,7 +355,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/stories'
     | '/transfer'
-    | '/verify'
     | '/withdraw'
     | '/investments/$id'
     | '/listing/$id'
@@ -398,7 +386,6 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   StoriesRoute: typeof StoriesRoute
   TransferRoute: typeof TransferRoute
-  VerifyRoute: typeof VerifyRoute
   WithdrawRoute: typeof WithdrawRoute
   ListingIdRoute: typeof ListingIdRoute
 }
@@ -573,13 +560,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TransferRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/verify': {
-      id: '/verify'
-      path: '/verify'
-      fullPath: '/verify'
-      preLoaderRoute: typeof VerifyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/withdraw': {
       id: '/withdraw'
       path: '/withdraw'
@@ -650,7 +630,6 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   StoriesRoute: StoriesRoute,
   TransferRoute: TransferRoute,
-  VerifyRoute: VerifyRoute,
   WithdrawRoute: WithdrawRoute,
   ListingIdRoute: ListingIdRoute,
 }
