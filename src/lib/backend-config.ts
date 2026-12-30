@@ -11,10 +11,10 @@ export type BackendConfig = {
 };
 
 const EMERGENT: BackendConfig = {
-  supabaseUrl: "https://file-unpacker-17--5mpkkpx3.preview.emergentagent.com/api",
+  supabaseUrl: "https://file-unpacker-17.emergent.host/api",
   supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk3ODU1MzMyLCJleHAiOjIxMTMyMTUzMzJ9.8VoYWmSzsFHAqbsx3WszejOMamL_Ot1peGLw8cxogd4",
   projectId: "local",
-  apiBase: "https://file-unpacker-17--5mpkkpx3.preview.emergentagent.com",
+  apiBase: "https://file-unpacker-17.emergent.host",
 };
 
 const INDEPENDENT: BackendConfig = {
